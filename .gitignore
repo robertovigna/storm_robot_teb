@@ -1,0 +1,32 @@
+# ROS 2 colcon build artifacts
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.save
+*.bak
+
+# Risultati delle valutazioni (committarli manualmente se servono)
+/tmp/teb_results*.csv
+results/
+
+# RViz dump
+*.rviz~

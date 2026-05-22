@@ -1,0 +1,53 @@
+# ============================================================
+# Scenari di test per la valutazione del local planner (TEB / DRL).
+#
+# Ogni scenario definisce:
+#   - name      : etichetta identificativa
+#   - map       : nome mappa da caricare (relativo a maps/)
+#   - start     : posa di spawn del robot (x, y, yaw)
+#   - goal      : posa di destinazione (x, y, yaw)
+#   - timeout_s : tempo massimo per raggiungere il goal
+#   - n_runs    : quante volte ripetere lo scenario (per media/std)
+#
+# Tutte le coordinate sono nel frame map.
+# ============================================================
+
+scenarios:
+
+  # === SCENARIO 1: corridoio rettilineo facile ===
+  - name: "straight_corridor"
+    description: "Corridoio dritto, ~2m davanti al robot. Caso base."
+    map: "labirinto/map_a"
+    start: {x: -2.3, y: -3.0, yaw: 1.57}
+    goal:  {x: -2.3, y: -1.0, yaw: 1.57}
+    timeout_s: 60.0
+    n_runs: 3
+
+  # === SCENARIO 2: curva a 90 gradi ===
+  - name: "right_turn_90"
+    description: "Avanti e poi gira a destra di 90 gradi."
+    map: "labirinto/map_a"
+    start: {x: -2.3, y: -3.0, yaw: 1.57}
+    goal:  {x: 0.0,  y: -1.5, yaw: 0.0}
+    timeout_s: 90.0
+    n_runs: 3
+
+  # === SCENARIO 3: tratto lungo nel labirinto ===
+  - name: "long_traverse"
+    description: "Attraversa una buona parte del labirinto."
+    map: "labirinto/map_a"
+    start: {x: -2.3, y: -3.0, yaw: 1.57}
+    goal:  {x: 2.5,  y: 1.5,  yaw: 1.57}
+    timeout_s: 180.0
+    n_runs: 3
+
+  # === SCENARIO 4: corner acuto (problematic scenario stile paper) ===
+  # Replicare i "problematic scenarios" del paper Feng/Sebastian/Ben-Tzvi 2021
+  # in cui DWA fallisce. Tipico caso in cui TEB e DRL si differenziano.
+  - name: "acute_corner"
+    description: "Curva acuta, tipico caso problematico per local planner classici."
+    map: "labirinto/map_a"
+    start: {x: -2.3, y: -3.0, yaw: 1.57}
+    goal:  {x: -1.0, y: 2.0,  yaw: 1.57}
+    timeout_s: 120.0
+    n_runs: 3
