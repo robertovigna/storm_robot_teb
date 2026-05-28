@@ -28,6 +28,7 @@ setup(
             'odom_to_tf = storm_navigation.odom_to_tf:main',
             'evaluator = storm_navigation.evaluator:main',
             'run_evaluation = storm_navigation.run_evaluation:main',
+            'benchmark_runner = storm_navigation.benchmark_runner:main',
         ],
     },
 )
