@@ -87,6 +87,12 @@ def generate_launch_description():
         ],
     )
 
+    # Topic ground truth: dipende dal nome del world.
+    # Ignition pubblica la posa esatta dei modelli su /world/<world>/dynamic_pose/info
+    ground_truth_topic = PythonExpression([
+        "'/world/' + '", world_name, "' + '/dynamic_pose/info'"
+    ])
+
     # Bridge ROS <-> Gazebo
     bridge = Node(
         package='ros_gz_bridge',
@@ -98,10 +104,14 @@ def generate_launch_description():
             '/model/storm/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan',
             '/model/storm/joint_states@sensor_msgs/msg/JointState[ignition.msgs.Model',
             '/model/storm/odometry@nav_msgs/msg/Odometry[ignition.msgs.Odometry',
+            # Ground truth pose del robot (Pose_V -> TFMessage), per TF senza drift
+            [ground_truth_topic, '@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V'],
         ],
         remappings=[
             ('/model/storm/odometry', '/odom'),
             ('/model/storm/scan', '/scan'),
+            # Rinomina il topic ground truth in qualcosa di fisso e indipendente dal world
+            (ground_truth_topic, '/ground_truth_pose'),
         ],
         output='screen'
     )

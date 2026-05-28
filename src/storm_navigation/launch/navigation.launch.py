@@ -150,15 +150,15 @@ def generate_launch_description():
             description='Map name relative to maps/ (without .yaml extension)'
         ),
         DeclareLaunchArgument(
-            'map_origin_x', default_value='-2.3',
+            'map_origin_x', default_value='0.0',
             description='Robot X position in map frame at spawn'
         ),
         DeclareLaunchArgument(
-            'map_origin_y', default_value='-3.0',
+            'map_origin_y', default_value='0.0',
             description='Robot Y position in map frame at spawn'
         ),
         DeclareLaunchArgument(
-            'map_origin_yaw', default_value='1.57',
+            'map_origin_yaw', default_value='0.0',
             description='Robot yaw in map frame at spawn (radians)'
         ),
         OpaqueFunction(function=launch_setup),
